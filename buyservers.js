@@ -8,7 +8,7 @@ export async function main(ns, param1 = ns.args[0]) {
     ns.tprint(param1);
   } 
   if (param1 > 0) {
-    let cost = ns.getPurchasedServerCost(param1);
+    let cost = ns.cloud.getServerCost(param1);
     let m = ns.getServerMoneyAvailable("home");
     let qty = Math.min(Math.floor(m/cost), 25);
     ns.tprint("qty = " + qty);
@@ -22,12 +22,12 @@ export async function main(ns, param1 = ns.args[0]) {
     toReplace.forEach(s => 
     {
       ns.killall(s);
-      if (ns.deleteServer(s)) 
+      if (ns.cloud.deleteServer(s)) 
         ns.tprint("Deleted server " + s); 
       else 
         ns.tprint("Failed to delete server " + s);});
     for (let i = 0;i<qty;i++) {
-      let name = ns.purchaseServer("SERVER_" + i, param1);
+      let name = ns.cloud.purchaseServer("SERVER_" + i, param1);
       ns.tprint("Server " + name + " with " + param1 + " GB RAM has been purchased.");
     }
   } else {
@@ -45,7 +45,7 @@ async function GetQtyRam(ns) {
   let i = 1;
   do {
     let ram = Math.pow(2, i);
-    let cost = ns.getPurchasedServerCost(ram);
+    let cost = ns.cloud.getServerCost(ram);
     qty = Math.floor(m/cost);
     if (qty > 0) {
       retval.push([qty,ram]);

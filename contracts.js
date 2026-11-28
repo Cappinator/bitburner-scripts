@@ -79,7 +79,7 @@ types[ContractTypes.TotalWaysToSumII] = "contracts/total-ways-to-sum-ii.js";
     for(let key in types) {
       // create some dummy files
       for (let i = 0;i < testcount; i++) {
-        ns.codingcontract.createDummyContract(key);
+        ns.codingcontract.createDummyContract(key, "home");
       }
     }
 

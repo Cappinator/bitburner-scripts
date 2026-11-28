@@ -80,7 +80,7 @@ async function GetContractTypesTest(ns) {
 }
 
 async function GenerateDummyContract(ns, ctype) {
-  let file = ns.codingcontract.createDummyContract(ctype);
+  let file = ns.codingcontract.createDummyContract(ctype, "home");
   ns.tprint(file + " was generated.");
 }
 
